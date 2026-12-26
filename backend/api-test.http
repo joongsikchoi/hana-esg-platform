@@ -1,0 +1,106 @@
+@baseUrl = http://localhost:8000
+
+###  서버 상태 확인
+GET {{baseUrl}}/health
+
+
+### ========== AUTH ==========
+
+### 1. 회원가입
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "홍길동",
+  "email": "hong@hana.com",
+  "password": "hana1234"
+}
+
+
+### 2. 로그인
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "hong@hana.com",
+  "password": "hana1234"
+}
+
+
+### ========== ESG ==========
+
+### 3. ESG 피처 데이터 저장
+POST {{baseUrl}}/esg/features
+Content-Type: application/json
+
+{
+  "user_id": "U00001",
+  "esg_spend_ratio": 0.062,
+  "public_transit_amount": 215389,
+  "eco_activity_count_12m": 5,
+  "volunteer_hours_12m": 9.5,
+  "avg_monthly_kwh": 244.96
+}
+
+
+### 4. AI 분석 실행 (Mock)
+POST {{baseUrl}}/esg/analyze/U00001
+
+
+### 5. ESG 결과 조회
+GET {{baseUrl}}/esg/result/U00001
+
+
+### 6. 친환경 활동 내역 조회 (페이지네이션)
+GET {{baseUrl}}/esg/activities/U00001?limit=10&page=1
+
+
+### ========== BENEFITS ==========
+
+### 7. 특정 등급 혜택 조회 (bronze / silver / gold / platinum / diamond)
+GET {{baseUrl}}/benefits/silver
+
+
+### 8. 사용자 등급 기반 혜택 자동 조회
+GET {{baseUrl}}/benefits/user/U00001
+
+### ========== ESG 활동 내역 추가 (NEW) ==========
+
+### 9. ESG 활동 데이터 1번 (오늘)
+POST {{baseUrl}}/esg/activities
+Content-Type: application/json
+
+{
+  "user_id": "U00001",
+  "activity_type": "E",
+  "activity_name": "텀블러 사용 인증",
+  "description": "스타벅스 · 탄소 -10g",
+  "points": 5,
+  "activity_date": "2026-03-26T10:00:00Z"
+}
+
+### 10. ESG 활동 데이터 2번 (어제)
+POST {{baseUrl}}/esg/activities
+Content-Type: application/json
+
+{
+  "user_id": "U00001",
+  "activity_type": "S",
+  "activity_name": "지역 봉사활동",
+  "description": "주말 배식 봉사 · 1365 연동",
+  "points": 20,
+  "activity_date": "2026-03-25T14:30:00Z"
+}
+
+### 11. ESG 활동 데이터 3번 (그저께)
+POST {{baseUrl}}/esg/activities
+Content-Type: application/json
+
+{
+  "user_id": "U00001",
+  "activity_type": "G",
+  "activity_name": "정기결제 이행",
+  "description": "통신비 연체 없이 납부 완료",
+  "points": 10,
+  "activity_date": "2026-03-24T09:00:00Z"
+}
